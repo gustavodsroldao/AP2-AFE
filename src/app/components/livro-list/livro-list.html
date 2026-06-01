@@ -1,0 +1,61 @@
+<section class="panel list-panel">
+  <div class="panel-header">
+    <div>
+      <p class="section-label">Listagem</p>
+      <h2>Livros cadastrados</h2>
+    </div>
+  </div>
+
+  @if (carregando) {
+    <p class="state-message">Carregando livros...</p>
+  }
+
+  @if (!carregando && livros.length === 0) {
+    <p class="state-message empty">Nenhum livro cadastrado.</p>
+  }
+
+  @if (!carregando && livros.length > 0) {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Categoria</th>
+            <th>Ano</th>
+            <th>Páginas</th>
+            <th>Disponível</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (livro of livros; track livro.id) {
+            <tr>
+              <td>{{ livro.titulo }}</td>
+              <td>{{ livro.autor }}</td>
+              <td>{{ livro.categoria }}</td>
+              <td>{{ livro.anoPublicacao }}</td>
+              <td>{{ livro.paginas }}</td>
+              <td>
+                <span class="status" [class.available]="livro.disponivel">
+                  {{ livro.disponivel ? 'Sim' : 'Não' }}
+                </span>
+              </td>
+              <td>
+                <div class="actions">
+                  <button type="button" class="secondary-button" (click)="editar.emit(livro)">
+                    Editar
+                  </button>
+                  <button type="button" class="danger-button" (click)="excluir.emit(livro)">
+                    Excluir
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

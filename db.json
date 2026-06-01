@@ -1,0 +1,24 @@
+{
+  "livros": [
+    {
+      "id": 1,
+      "titulo": "Clean Code",
+      "autor": "Robert C. Martin",
+      "categoria": "Programação",
+      "anoPublicacao": 2008,
+      "disponivel": true,
+      "isbn": "9780132350884",
+      "paginas": 464
+    },
+    {
+      "id": 2,
+      "titulo": "Refactoring",
+      "autor": "Martin Fowler",
+      "categoria": "Arquitetura",
+      "anoPublicacao": 2018,
+      "disponivel": false,
+      "isbn": "9780134757599",
+      "paginas": 478
+    }
+  ]
+}

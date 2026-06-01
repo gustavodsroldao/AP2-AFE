@@ -1,0 +1,54 @@
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * The content below * * * * * * * * * * * -->
+<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * -->
+<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * Delete the template below * * * * * * * * * -->
+<main class="shell">
+  <app-navbar />
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">AP2 - Aplicações Front-End</p>
+      <h1>CRUD de Livros com Angular e JSON Server</h1>
+      <p class="summary">
+        Cadastro, listagem, edição e exclusão em uma interface responsiva, com service
+        dedicado e API simulada local.
+      </p>
+    </div>
+
+    <div class="stats">
+      <article>
+        <strong>{{ livros().length }}</strong>
+        <span>Registros na API</span>
+      </article>
+      <article>
+        <strong>HttpClient</strong>
+        <span>Integração via service</span>
+      </article>
+    </div>
+  </section>
+
+  @if (mensagem()) {
+    <p class="feedback success">{{ mensagem() }}</p>
+  }
+
+  @if (erro()) {
+    <p class="feedback error">{{ erro() }}</p>
+  }
+
+  <section class="grid-layout">
+    <app-livro-form
+      [livroSelecionado]="livroSelecionado()"
+      (salvar)="salvarLivro($event)"
+      (cancelar)="cancelarEdicao()"
+    />
+
+    <app-livro-list
+      [livros]="livros()"
+      [carregando]="carregando()"
+      (editar)="editarLivro($event)"
+      (excluir)="excluirLivro($event)"
+    />
+  </section>
+</main>

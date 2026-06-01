@@ -1,0 +1,142 @@
+.panel {
+  border-radius: 1rem;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid #ddd4c5;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: start;
+  margin-bottom: 1.1rem;
+}
+
+.section-label {
+  margin: 0 0 0.3rem;
+  color: #8b3a3a;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #1e0f08;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+form {
+  display: grid;
+  gap: 0.85rem;
+}
+
+label {
+  display: grid;
+  gap: 0.3rem;
+}
+
+span {
+  font-size: 0.88rem;
+  color: #5a3e2e;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid #ddd4c5;
+  background: #fdfaf7;
+  color: #2c1a10;
+  padding: 0.75rem 0.9rem;
+  outline: none;
+  font-size: 0.95rem;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  transition: border-color 0.15s;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  border-color: #8b3a3a;
+  box-shadow: 0 0 0 3px rgba(139, 58, 58, 0.1);
+}
+
+small {
+  color: #b03030;
+  font-size: 0.8rem;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+.grid-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.checkbox-row input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: #8b3a3a;
+  cursor: pointer;
+}
+
+.checkbox-row span {
+  margin: 0;
+  cursor: pointer;
+}
+
+.primary-button,
+.ghost-button {
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.8rem 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  transition: opacity 0.15s;
+}
+
+.primary-button {
+  background: #8b3a3a;
+  color: #fff;
+  width: 100%;
+}
+
+.primary-button:hover {
+  background: #7a2e2e;
+}
+
+.ghost-button {
+  background: #fdf3ec;
+  color: #8b3a3a;
+  border: 1px solid #e8c9b0;
+  white-space: nowrap;
+}
+
+.ghost-button:hover {
+  background: #fae7d8;
+}
+
+@media (max-width: 640px) {
+  .panel-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .grid-two {
+    grid-template-columns: 1fr;
+  }
+}

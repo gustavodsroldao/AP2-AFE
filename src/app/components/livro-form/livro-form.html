@@ -1,0 +1,65 @@
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <p class="section-label">Formulário</p>
+      <h2>{{ livroSelecionado ? 'Editar livro' : 'Cadastrar livro' }}</h2>
+    </div>
+
+    @if (livroSelecionado) {
+      <button type="button" class="ghost-button" (click)="limparEdicao()">Cancelar edição</button>
+    }
+  </div>
+
+  <form [formGroup]="livroForm" (ngSubmit)="enviar()" novalidate>
+    <label>
+      <span>Título</span>
+      <input type="text" formControlName="titulo" placeholder="Ex.: Clean Code" />
+      @if (campoInvalido('titulo')) {
+        <small>Informe um título com pelo menos 3 caracteres.</small>
+      }
+    </label>
+
+    <label>
+      <span>Autor</span>
+      <input type="text" formControlName="autor" placeholder="Ex.: Robert C. Martin" />
+      @if (campoInvalido('autor')) {
+        <small>Informe o nome do autor.</small>
+      }
+    </label>
+
+    <label>
+      <span>Categoria</span>
+      <input type="text" formControlName="categoria" placeholder="Ex.: Programação" />
+      @if (campoInvalido('categoria')) {
+        <small>Informe uma categoria válida.</small>
+      }
+    </label>
+
+    <div class="grid-two">
+      <label>
+        <span>Ano de publicação</span>
+        <input type="number" formControlName="anoPublicacao" min="1000" />
+        @if (campoInvalido('anoPublicacao')) {
+          <small>Informe um ano de publicação válido.</small>
+        }
+      </label>
+
+      <label>
+        <span>Páginas</span>
+        <input type="number" formControlName="paginas" min="1" />
+        @if (campoInvalido('paginas')) {
+          <small>Informe a quantidade de páginas.</small>
+        }
+      </label>
+    </div>
+
+    <label class="checkbox-row">
+      <input type="checkbox" formControlName="disponivel" />
+      <span>Disponível para empréstimo</span>
+    </label>
+
+    <button type="submit" class="primary-button">
+      {{ livroSelecionado ? 'Salvar edição' : 'Cadastrar livro' }}
+    </button>
+  </form>
+</section>

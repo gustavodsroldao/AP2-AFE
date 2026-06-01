@@ -1,0 +1,140 @@
+.panel {
+  border-radius: 1rem;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid #ddd4c5;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: start;
+  margin-bottom: 1.1rem;
+}
+
+.section-label {
+  margin: 0 0 0.3rem;
+  color: #8b3a3a;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #1e0f08;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.state-message {
+  margin: 0;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: #fdfaf7;
+  color: #7a5c44;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+}
+
+.state-message.empty {
+  color: #8b3a3a;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.8rem 0.75rem;
+  border-bottom: 1px solid #ede6db;
+  vertical-align: middle;
+}
+
+th {
+  color: #7a5c44;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: #fdfaf7;
+}
+
+td {
+  color: #2c1a10;
+  font-size: 0.92rem;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.secondary-button,
+.danger-button {
+  border: 1px solid #ddd4c5;
+  border-radius: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  transition: background 0.12s;
+}
+
+.secondary-button {
+  background: #fdfaf7;
+  color: #2c1a10;
+}
+
+.secondary-button:hover {
+  background: #f0e8dd;
+}
+
+.danger-button {
+  background: #fdf5f5;
+  color: #8b2020;
+  border-color: #e8b8b8;
+}
+
+.danger-button:hover {
+  background: #fde8e8;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: #fde8e8;
+  color: #8b2020;
+  font-size: 0.82rem;
+  border: 1px solid #e8b8b8;
+}
+
+.status.available {
+  background: #eef7ee;
+  color: #2d6b2d;
+  border-color: #a8d5a2;
+}
+
+@media (max-width: 640px) {
+  .panel-header {
+    flex-direction: column;
+  }
+}
